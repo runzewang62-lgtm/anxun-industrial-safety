@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "远程康复",
-  "short_name": "远程康复",
+  "name": "AI康复",
+  "short_name": "AI康复",
   "description": "三语康复课程、本机姿态观察与会话内训练记录。",
   "lang": "zh-CN",
   "start_url": "./index.html",

@@ -1,4 +1,4 @@
-# 远程康复 / Remote Rehabilitation / 원격 재활
+# AI康复 / AI Rehabilitation / AI 재활
 
 This is a standalone, mobile-first course and local pose-observation prototype. GitHub Pages serves it from:
 

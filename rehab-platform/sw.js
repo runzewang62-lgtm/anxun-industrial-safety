@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "remote-rehab-platform-v2";
+const CACHE_NAME = "remote-rehab-platform-v3";
 const APP_SHELL = [
   "./",
   "./index.html",

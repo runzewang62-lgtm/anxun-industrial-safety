@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#172d68">
-  <meta name="description" content="远程康复课程与本机动作观察工具。教育性原型，不提供诊断、处方或远程医疗服务。">
+  <meta name="description" content="AI康复课程与本机动作观察工具。教育性原型，不提供诊断、处方或远程医疗服务。">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" id="app-title" content="AI康复">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <title>远程康复</title>
+  <title>AI康复</title>
   <style>
     :root {
       color-scheme: light;
@@ -210,9 +211,9 @@
 <body>
   <div class="frame">
     <header class="masthead">
-      <a class="identity" href="#start" aria-label="远程康复">
-        <span class="identity-mark" aria-hidden="true">R</span>
-        <span><span class="identity-name" data-i18n="brand">远程康复</span><span class="identity-sub">LEARN · OBSERVE · PRACTICE</span></span>
+      <a class="identity" href="#start" aria-label="AI康复" data-i18n-aria-label="brand">
+        <span class="identity-mark" aria-hidden="true">AI</span>
+        <span><span class="identity-name" data-i18n="brand">AI康复</span><span class="identity-sub">LEARN · OBSERVE · PRACTICE</span></span>
       </a>
       <div class="head-tools">
         <button class="install" id="install" type="button" data-i18n="installButton">安装到手机</button>
@@ -232,7 +233,7 @@
     <main>
       <section class="intro-panel" id="start" aria-labelledby="page-title">
         <div>
-          <p class="overline" data-i18n="overline">远程康复 · 个人学习空间</p>
+          <p class="overline" data-i18n="overline">AI康复 · 个人学习空间</p>
           <h1 id="page-title" data-i18n="heroTitle">学会观察，再选择适合自己的练习</h1>
           <p class="intro-copy" data-i18n="heroCopy">用短课程了解动作观察的边界，按需开启本机摄像头，再记录自主选择的通用训练。</p>
           <div class="intro-disclaimer"><span class="intro-symbol">i</span><span><b data-i18n="prototypeLabel">教育与训练原型</b> · <span data-i18n="heroLimit">不进行疾病诊断、风险分级或个体化处方；有不适时停止并咨询专业人员。</span></span></div>
@@ -249,14 +250,14 @@
       <div class="safety"><span class="safety-mark">!</span><p><strong data-i18n="safetyTitle">安全提醒：</strong> <span data-i18n="safetyCopy">内容为一般性教育和轻柔活动示例，不是医疗建议或康复处方。如感到疼痛、头晕或不适，请停止；紧急症状请立即联系当地急救服务或医疗专业人员。</span></p></div>
 
       <section id="learn" aria-labelledby="course-title">
-        <div class="section-heading"><div><span class="section-kicker" data-i18n="courseKicker">学习路线 / 01—05</span><h2 id="course-title" data-i18n="courseTitle">五个主题，建立安全的观察习惯</h2></div><p data-i18n="courseIntro">一般性知识模块；前三个核心主题可标记已读，其他主题提供练习与隐私导航。状态只保留在当前页面。</p></div>
+        <div class="section-heading"><div><span class="section-kicker" data-i18n="courseKicker">学习路线 / 01—05</span><h2 id="course-title" data-i18n="courseTitle">五个主题，建立安全的观察习惯</h2></div><p data-i18n="courseIntro">从康复常识、姿态观察到数据边界；前三个核心主题可标记已读，其余主题衔接练习与隐私说明。进度只保留在当前页面。</p></div>
         <div class="course-overview"><span data-i18n="courseCompleted">已读核心主题</span><strong id="course-count">0 / 3</strong><div class="course-track" role="progressbar" aria-label="课程进度" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="course-progress"><span id="course-progress-fill"></span></div></div>
         <div class="course-grid" id="course-grid">
-          <article class="course-card"><span class="course-card-number">01 / BASICS</span><h3 data-i18n="courseOneTitle">康复活动与专业照护</h3><p data-i18n="courseOneCopy">区分通用活动、专业评估与临床康复方案。</p><button type="button" data-course="0" aria-pressed="false" data-i18n="markComplete">标记已读</button></article>
-          <article class="course-card"><span class="course-card-number">02 / CAMERA</span><h3 data-i18n="courseTwoTitle">摄像头能观察什么</h3><p data-i18n="courseTwoCopy">视角、遮挡、光线与模型置信度会影响关键点；不确定就不下结论。</p><button type="button" data-course="1" aria-pressed="false" data-i18n="markComplete">标记已读</button></article>
-          <article class="course-card"><span class="course-card-number">03 / METRICS</span><h3 data-i18n="courseThreeTitle">二维几何量的含义</h3><p data-i18n="courseThreeCopy">画面角度是像素几何观察，不是关节活动范围或临床评分。</p><button type="button" data-course="2" aria-pressed="false" data-i18n="markComplete">标记已读</button></article>
-          <article class="course-card"><span class="course-card-number">04 / PRACTICE</span><h3 data-i18n="courseFourTitle">由自己控制练习</h3><p data-i18n="courseFourCopy">选一个一般模板，自主开始和结束；舒适度优先。</p><a href="#practice" data-i18n="jumpPractice">前往训练 →</a></article>
-          <article class="course-card"><span class="course-card-number">05 / PRIVACY</span><h3 data-i18n="courseFiveTitle">记录与数据边界</h3><p data-i18n="courseFiveCopy">本站不上传媒体帧或动作数据；记录刷新即清除。</p><a href="#boundaries" data-i18n="jumpPrivacy">查看隐私说明 →</a></article>
+          <article class="course-card"><span class="course-card-number">01 / BASICS</span><h3 data-i18n="courseOneTitle">康复活动与专业照护</h3><p data-i18n="courseOneCopy">了解一般活动、专业评估和个体化康复计划的区别；临床建议应由合格人员提供。</p><button type="button" data-course="0" aria-pressed="false" data-i18n="markComplete">标记已读</button></article>
+          <article class="course-card"><span class="course-card-number">02 / CAMERA</span><h3 data-i18n="courseTwoTitle">摄像头姿态观察</h3><p data-i18n="courseTwoCopy">摄像头只估计可见关键点的位置；光线、遮挡、视角和抖动都会影响观察结果。</p><button type="button" data-course="1" aria-pressed="false" data-i18n="markComplete">标记已读</button></article>
+          <article class="course-card"><span class="course-card-number">03 / METRICS</span><h3 data-i18n="courseThreeTitle">二维指标怎么理解</h3><p data-i18n="courseThreeCopy">肩线、躯干角和抬手计数只描述画面变化，不等于关节活动度、动作质量或临床评分。</p><button type="button" data-course="2" aria-pressed="false" data-i18n="markComplete">标记已读</button></article>
+          <article class="course-card"><span class="course-card-number">04 / PRACTICE</span><h3 data-i18n="courseFourTitle">按自己的节奏练习</h3><p data-i18n="courseFourCopy">选择一个轻柔模板，按舒适范围开始并自行结束；疼痛、头晕或不适时立即停止。</p><a href="#practice" data-i18n="jumpPractice">前往训练 →</a></article>
+          <article class="course-card"><span class="course-card-number">05 / PRIVACY</span><h3 data-i18n="courseFiveTitle">隐私、记录与证据边界</h3><p data-i18n="courseFiveCopy">视频帧不上传；练习摘要只存于当前页面内存，刷新即清除。临床用途需要独立验证。</p><a href="#boundaries" data-i18n="jumpPrivacy">查看隐私说明 →</a></article>
         </div>
       </section>
 
@@ -273,7 +274,7 @@
         <div class="assessment-grid">
           <article class="panel">
             <div class="panel-title-row"><h3 data-i18n="cameraPanelTitle">画面与观察值</h3><span class="local-chip" data-i18n="localBadge">本机 AI 处理 · 不上传视频</span></div>
-            <p class="panel-intro" data-i18n="cameraPanelCopy">若肩部或髋部未入镜，角度显示“未判定”。摄像头预览留在此设备。</p>
+            <p class="panel-intro" data-i18n="cameraPanelCopy">先将设备放稳并确保肩部、髋部清晰入镜；遮挡或光线不足时读数可能未判定。预览和计算留在本机。</p>
             <div class="video-frame">
               <video id="camera-video" muted playsinline hidden></video>
               <div id="video-placeholder" class="video-placeholder"><span aria-hidden="true">◎</span><span data-i18n="videoIdle">摄像头未启动；当前没有采集画面。</span></div>
@@ -308,7 +309,7 @@
       </section>
 
       <section id="practice" aria-labelledby="practice-title">
-        <div class="section-heading"><div><span class="section-kicker" data-i18n="practiceKicker">自主训练 / 可选</span><h2 id="practice-title" data-i18n="practiceTitle">选择一个轻量练习</h2></div><p data-i18n="practiceIntro">这些是一般活动模板，不按疾病或个人健康资料调整。任何不适时请停止。</p></div>
+        <div class="section-heading"><div><span class="section-kicker" data-i18n="practiceKicker">自主训练 / 可选</span><h2 id="practice-title" data-i18n="practiceTitle">选择一个轻量练习</h2></div><p data-i18n="practiceIntro">选择一个通用动作模板，按舒适范围活动并自行结束计时；疼痛、头晕或不适时停止。本站不提供个体化处方。</p></div>
         <div class="practice-grid">
           <article class="practice-card"><span class="practice-code">A / SEATED</span><h3 data-i18n="practiceOneTitle">坐姿灵活活动</h3><p data-i18n="practiceOneCopy">按舒适范围活动肩部、脚踝和膝部。</p><button type="button" data-practice="seated" data-i18n="startPractice">开始练习计时</button></article>
           <article class="practice-card"><span class="practice-code">B / UPPER</span><h3 data-i18n="practiceTwoTitle">上身舒展</h3><p data-i18n="practiceTwoCopy">温和活动手腕、肩胛和上背部。</p><button type="button" data-practice="upper" data-i18n="startPractice">开始练习计时</button></article>
@@ -344,19 +345,19 @@
       "use strict";
       const translations = {
         zh: {
-          brand:"远程康复",installButton:"添加到主屏幕",navStart:"开始",navLearn:"课程",navObserve:"观察",navEquipment:"设备",navPractice:"练习",navHistory:"记录",
-          overline:"远程康复 · 个人学习空间",heroTitle:"学会观察，再选择适合自己的练习",heroCopy:"用短课程了解动作观察的边界，按需开启本机摄像头，再记录自主选择的通用训练。",
+          brand:"AI康复",installButton:"添加到主屏幕",navStart:"开始",navLearn:"课程",navObserve:"观察",navEquipment:"设备",navPractice:"练习",navHistory:"记录",
+          overline:"AI康复 · 个人学习空间",heroTitle:"学会观察，再选择适合自己的练习",heroCopy:"用短课程了解动作观察的边界，按需开启本机摄像头，再记录自主选择的通用训练。",
           prototypeLabel:"教育与训练原型",heroLimit:"不进行疾病诊断、风险分级或个体化处方；有不适时停止并咨询专业人员。",startLearning:"浏览学习路线",
           todayPath:"使用顺序",pathText:"学习 → 本机观察 → 自主练习 → 回顾",quickCamera:"摄像头",cameraOff:"关闭 · 需主动授权",quickRemote:"远程康复师",remoteOff:"未配置",quickData:"数据",localOnly:"本机 · 本页会话",
           safetyTitle:"安全提醒：",safetyCopy:"内容为一般性教育和轻柔活动示例，不是医疗建议或康复处方。如感到疼痛、头晕或不适，请停止；紧急症状请立即联系当地急救服务或医疗专业人员。",
-          courseKicker:"学习路线 / 01—05",courseTitle:"五个主题，建立安全的观察习惯",courseIntro:"一般性知识模块；前三个核心主题可标记已读，其他主题提供练习与隐私导航。状态只保留在当前页面。",
+          courseKicker:"学习路线 / 01—05",courseTitle:"五个主题，建立安全的观察习惯",courseIntro:"从康复常识、姿态观察到数据边界；前三个核心主题可标记已读，其余主题衔接练习与隐私说明。进度只保留在当前页面。",
           courseCompleted:"已读核心主题",markComplete:"标记已读",markIncomplete:"取消标记",
-          courseOneTitle:"康复活动与专业照护",courseOneCopy:"区分通用活动、专业评估与临床康复方案。",courseTwoTitle:"摄像头能观察什么",courseTwoCopy:"视角、遮挡、光线与模型置信度会影响关键点；不确定就不下结论。",
-          courseThreeTitle:"二维几何量的含义",courseThreeCopy:"画面角度是像素几何观察，不是关节活动范围或临床评分。",courseFourTitle:"由自己控制练习",courseFourCopy:"选一个一般模板，自主开始和结束；舒适度优先。",
-          courseFiveTitle:"记录与数据边界",courseFiveCopy:"本站不上传媒体帧或动作数据；记录刷新即清除。",jumpPractice:"前往训练 →",jumpPrivacy:"查看隐私说明 →",
+          courseOneTitle:"康复活动与专业照护",courseOneCopy:"了解一般活动、专业评估和个体化康复计划的区别；临床建议应由合格人员提供。",courseTwoTitle:"摄像头姿态观察",courseTwoCopy:"摄像头只估计可见关键点的位置；光线、遮挡、视角和抖动都会影响观察结果。",
+          courseThreeTitle:"二维指标怎么理解",courseThreeCopy:"肩线、躯干角和抬手计数只描述画面变化，不等于关节活动度、动作质量或临床评分。",courseFourTitle:"按自己的节奏练习",courseFourCopy:"选择一个轻柔模板，按舒适范围开始并自行结束；疼痛、头晕或不适时立即停止。",
+          courseFiveTitle:"隐私、记录与证据边界",courseFiveCopy:"视频帧不上传；练习摘要只存于当前页面内存，刷新即清除。临床用途需要独立验证。",jumpPractice:"前往训练 →",jumpPrivacy:"查看隐私说明 →",
           loopTitle:"自主学习循环",loopOne:"理解",loopTwo:"观察",loopThree:"练习",loopFour:"回顾",
           observeKicker:"本机 AI 观察 / 可选",observeTitle:"摄像头 AI 姿态观察",observeIntro:"只有点击开始才请求摄像头。姿态模型在浏览器本机运行；读数只描述二维画面，不作医学判断。",
-          cameraPanelTitle:"画面与观察值",localBadge:"本机 AI 处理 · 不上传视频",cameraPanelCopy:"若肩部或髋部未入镜，角度显示“未判定”。摄像头预览留在此设备。",
+          cameraPanelTitle:"画面与观察值",localBadge:"本机 AI 处理 · 不上传视频",cameraPanelCopy:"先将设备放稳并确保肩部、髋部清晰入镜；遮挡或光线不足时读数可能未判定。预览和计算留在本机。",
           videoIdle:"摄像头未启动；当前没有采集画面。",metricShoulder:"肩线相对画面水平角",metricTorso:"躯干相对画面垂直角",metricReach:"观察到的抬手",counterOnly:"仅为动作计数",undetermined:"未判定",
           cameraOffStatus:"关闭 · 尚未采集",poseIdle:"没有开始分析，因此没有姿态读数。",startCamera:"主动授权并开始",stopCamera:"停止摄像头",resetCount:"清零计数",
           metricCaveat:"角度受镜头位置、透视和遮挡影响；不能代表活动度、动作质量、疼痛、安全性、风险或康复进展。",
@@ -365,7 +366,7 @@
           equipmentKicker:"设备概览 / 未连接",equipmentTitle:"从手机摄像头到专业设备",equipmentIntro:"这里介绍一般设备形态；不暗示本站已与任何手表、传感器、机器人或照护平台联机。",
           deviceOneTitle:"手机与电脑",deviceOneCopy:"浏览器可以按需请求相机权限，在本机观察二维姿态关键点。",deviceTwoTitle:"可穿戴传感器",deviceTwoCopy:"IMU 或脉搏传感器需兼容设备、公开协议和用户授权；当前未接入。",
           deviceThreeTitle:"辅助训练设备",deviceThreeCopy:"助力器或康复机器人须由专业人员管理并完成安全集成；本站不控制设备。",deviceFourTitle:"照护团队平台",deviceFourCopy:"远程会诊、邀请和数据同步均需经批准的平台；本原型未配置。",
-          practiceKicker:"自主训练 / 可选",practiceTitle:"选择一个轻量练习",practiceIntro:"这些是一般活动模板，不按疾病或个人健康资料调整。任何不适时请停止。",
+          practiceKicker:"自主训练 / 可选",practiceTitle:"选择一个轻量练习",practiceIntro:"选择一个通用动作模板，按舒适范围活动并自行结束计时；疼痛、头晕或不适时停止。本站不提供个体化处方。",
           practiceOneTitle:"坐姿灵活活动",practiceOneCopy:"按舒适范围活动肩部、脚踝和膝部。",practiceTwoTitle:"上身舒展",practiceTwoCopy:"温和活动手腕、肩胛和上背部。",
           practiceThreeTitle:"坐姿下肢活动",practiceThreeCopy:"交替抬膝、伸膝和踝部活动；不需器材。",startPractice:"开始练习计时",sessionNow:"当前计时",sessionReminder:"按舒适速度活动；疼痛、头晕或不适时停止。",finishPractice:"结束并记录本次",
           historyKicker:"仅此页面会话",historyTitle:"训练回顾",historyIntro:"下面的摘要只汇总当前打开页面后的本机练习；刷新后会自动清空。",
@@ -381,19 +382,19 @@
           sessionEnded:"本次练习已结束并记录。",timeLabel:"用时",sessionLabel:"练习",reachLabel:"次观察抬手",ariaLanguage:"切换语言"
         },
         en: {
-          brand:"Remote Rehabilitation",installButton:"Install app",navStart:"Start",navLearn:"Learn",navObserve:"Observe",navEquipment:"Devices",navPractice:"Practice",navHistory:"Log",
-          overline:"REMOTE REHABILITATION · PERSONAL LEARNING SPACE",heroTitle:"Learn to observe. Choose practice at your pace.",heroCopy:"Use short lessons to understand movement-observation limits, optionally turn on your local camera, then track a general routine you choose.",
+          brand:"AI Rehabilitation",installButton:"Install app",navStart:"Start",navLearn:"Learn",navObserve:"Observe",navEquipment:"Devices",navPractice:"Practice",navHistory:"Log",
+          overline:"AI REHABILITATION · PERSONAL LEARNING SPACE",heroTitle:"Learn to observe. Choose practice at your pace.",heroCopy:"Use short lessons to understand movement-observation limits, optionally turn on your local camera, then track a general routine you choose.",
           prototypeLabel:"Education and practice prototype",heroLimit:"No diagnosis, risk grading, or personalized prescription. Stop if uncomfortable and consult a professional.",startLearning:"Explore the learning path",
           todayPath:"YOUR SEQUENCE",pathText:"Learn → Observe locally → Practice → Review",quickCamera:"Camera",cameraOff:"Off · permission required",quickRemote:"Remote clinician",remoteOff:"Not configured",quickData:"Data",localOnly:"On-device · this visit",
           safetyTitle:"Safety first:",safetyCopy:"Content is general education and gentle movement examples, not medical advice or a rehabilitation prescription. Stop for pain, dizziness, or discomfort; contact emergency services or a medical professional for urgent symptoms.",
-          courseKicker:"LEARNING PATH / 01—05",courseTitle:"Five topics for safer observation habits",courseIntro:"General learning modules. Mark the first three core topics as read; the others link to practice and privacy. Marks stay on this page only.",
+          courseKicker:"LEARNING PATH / 01—05",courseTitle:"Five topics for safer observation habits",courseIntro:"Move from rehabilitation basics to pose observation and data boundaries. Mark the first three core topics as read; the others link to practice and privacy. Progress stays on this page only.",
           courseCompleted:"Core topics read",markComplete:"Mark read",markIncomplete:"Undo mark",
-          courseOneTitle:"Movement and professional care",courseOneCopy:"Distinguish general activity, professional assessment, and clinical rehabilitation plans.",courseTwoTitle:"What a camera can observe",courseTwoCopy:"View, occlusion, lighting, and model confidence affect landmarks; uncertainty is not guessed.",
-          courseThreeTitle:"Meaning of 2D geometry",courseThreeCopy:"Frame angles are pixel-geometry observations, not joint range or clinical scores.",courseFourTitle:"Practice under your control",courseFourCopy:"Choose a general template and start or end it yourself. Comfort comes first.",
-          courseFiveTitle:"Records and data boundaries",courseFiveCopy:"Media frames and movement data are not uploaded; records clear on refresh.",jumpPractice:"Go to practice →",jumpPrivacy:"View privacy →",
+          courseOneTitle:"Movement and professional care",courseOneCopy:"Learn how general activity, professional assessment, and personalized plans differ; clinical advice belongs with qualified professionals.",courseTwoTitle:"Camera-based pose observation",courseTwoCopy:"The camera estimates visible landmark positions; lighting, occlusion, angle, and motion can affect observations.",
+          courseThreeTitle:"Understanding 2D measures",courseThreeCopy:"Shoulder and torso angles and reach counts describe image changes, not joint range, movement quality, or clinical scores.",courseFourTitle:"Practice at your own pace",courseFourCopy:"Choose a gentle template, move within a comfortable range, and end it yourself. Stop for pain, dizziness, or discomfort.",
+          courseFiveTitle:"Privacy, records, and evidence",courseFiveCopy:"Video frames are not uploaded; session summaries stay in page memory and clear on refresh. Clinical use requires separate validation.",jumpPractice:"Go to practice →",jumpPrivacy:"View privacy →",
           loopTitle:"PERSONAL LEARNING LOOP",loopOne:"Understand",loopTwo:"Observe",loopThree:"Practice",loopFour:"Review",
           observeKicker:"ON-DEVICE AI / OPTIONAL",observeTitle:"Camera AI pose observation",observeIntro:"Camera permission is requested only after you click. The pose model stays in this browser; values describe a 2D frame, not medical findings.",
-          cameraPanelTitle:"Preview and observations",localBadge:"On-device AI · No video upload",cameraPanelCopy:"Angles show undetermined if shoulders or hips are not visible. The preview stays on this device.",
+          cameraPanelTitle:"Preview and observations",localBadge:"On-device AI · No video upload",cameraPanelCopy:"Place the device steadily and keep your shoulders and hips visible; occlusion or low light may leave readings undetermined. Preview and calculations stay on-device.",
           videoIdle:"Camera is off; no frames are being captured.",metricShoulder:"Shoulder line vs. frame horizontal",metricTorso:"Torso line vs. frame vertical",metricReach:"Observed reaches",counterOnly:"Movement count only",undetermined:"Undetermined",
           cameraOffStatus:"Off · Nothing captured",poseIdle:"Observation has not started; no pose values are available.",startCamera:"Allow camera and start",stopCamera:"Stop camera",resetCount:"Reset count",
           metricCaveat:"Angles depend on camera position, perspective, and occlusion. They do not measure range, movement quality, pain, safety, risk, or recovery.",
@@ -402,7 +403,7 @@
           equipmentKicker:"EQUIPMENT OVERVIEW / NOT CONNECTED",equipmentTitle:"From phone cameras to specialized equipment",equipmentIntro:"These are general device types; this site is not connected to a watch, sensor, robot, or care platform.",
           deviceOneTitle:"Phone and computer",deviceOneCopy:"The browser can request camera permission and observe 2D pose landmarks locally.",deviceTwoTitle:"Wearable sensors",deviceTwoCopy:"IMU or pulse sensors require compatible hardware, a public protocol, and consent; none are connected.",
           deviceThreeTitle:"Assistive training devices",deviceThreeCopy:"Powered aids or rehabilitation robots require professional oversight and safe integration; this site controls no device.",deviceFourTitle:"Care-team platform",deviceFourCopy:"Remote visits, invitations, and synchronization require an approved platform; none is configured.",
-          practiceKicker:"OPTIONAL SELF-DIRECTED PRACTICE",practiceTitle:"Choose a short movement routine",practiceIntro:"These are general activity templates, not adapted to conditions or personal health records. Stop if uncomfortable.",
+          practiceKicker:"OPTIONAL SELF-DIRECTED PRACTICE",practiceTitle:"Choose a short movement routine",practiceIntro:"Choose a general movement template, stay within a comfortable range, and end the timer yourself. Stop for pain, dizziness, or discomfort; no personal prescription is provided.",
           practiceOneTitle:"Seated mobility",practiceOneCopy:"Move shoulders, ankles, and knees within a comfortable range.",practiceTwoTitle:"Upper-body release",practiceTwoCopy:"Gently move the wrists, shoulder blades, and upper back.",
           practiceThreeTitle:"Seated lower-limb movement",practiceThreeCopy:"Alternate knee lifts, knee extensions, and ankle movement; no equipment.",startPractice:"Start session timer",sessionNow:"SESSION IN PROGRESS",sessionReminder:"Move at a comfortable pace; stop for pain, dizziness, or discomfort.",finishPractice:"End and save this session",
           historyKicker:"THIS PAGE SESSION ONLY",historyTitle:"Practice review",historyIntro:"Summary includes only on-device practice since this page was opened; it clears on refresh.",
@@ -418,19 +419,19 @@
           sessionEnded:"Session ended and added to this page's log.",timeLabel:"Time",sessionLabel:"Practice",reachLabel:"observed reaches",ariaLanguage:"Choose language"
         },
         ko: {
-          brand:"원격 재활",installButton:"앱 설치",navStart:"시작",navLearn:"학습",navObserve:"관찰",navEquipment:"기기",navPractice:"연습",navHistory:"기록",
-          overline:"원격 재활 · 개인 학습 공간",heroTitle:"관찰을 배우고, 자신의 속도로 연습하세요.",heroCopy:"짧은 학습 자료로 움직임 관찰의 한계를 이해하고, 원할 때 기기 내 카메라를 켜서 선택한 일반 루틴을 기록하세요.",
+          brand:"AI 재활",installButton:"앱 설치",navStart:"시작",navLearn:"학습",navObserve:"관찰",navEquipment:"기기",navPractice:"연습",navHistory:"기록",
+          overline:"AI 재활 · 개인 학습 공간",heroTitle:"관찰을 배우고, 자신의 속도로 연습하세요.",heroCopy:"짧은 학습 자료로 움직임 관찰의 한계를 이해하고, 원할 때 기기 내 카메라를 켜서 선택한 일반 루틴을 기록하세요.",
           prototypeLabel:"교육 및 연습 프로토타입",heroLimit:"진단, 위험 등급, 개인 맞춤 처방을 제공하지 않습니다. 불편하면 중단하고 전문가와 상담하세요.",startLearning:"학습 경로 보기",
           todayPath:"사용 순서",pathText:"학습 → 기기 내 관찰 → 연습 → 돌아보기",quickCamera:"카메라",cameraOff:"꺼짐 · 권한 필요",quickRemote:"원격 전문가",remoteOff:"미구성",quickData:"데이터",localOnly:"기기 내 · 현재 방문",
           safetyTitle:"안전 우선:",safetyCopy:"내용은 일반 교육 및 가벼운 움직임 예시이며 의료 조언이나 재활 처방이 아닙니다. 통증, 어지럼증, 불편함이 있으면 중단하고 긴급 증상은 현지 응급 서비스나 의료 전문가에게 문의하세요.",
-          courseKicker:"학습 경로 / 01—05",courseTitle:"안전한 관찰 습관을 위한 다섯 주제",courseIntro:"일반 학습 모듈입니다. 처음 세 핵심 주제는 읽음 표시를 할 수 있으며 나머지는 연습 및 개인정보 안내로 연결됩니다. 표시는 현재 페이지에만 남습니다.",
+          courseKicker:"학습 경로 / 01—05",courseTitle:"안전한 관찰 습관을 위한 다섯 주제",courseIntro:"재활 기초부터 자세 관찰과 데이터 경계까지 살펴봅니다. 처음 세 핵심 주제는 읽음 표시를 할 수 있고 나머지는 연습 및 개인정보 안내로 이어집니다. 진행 상태는 현재 페이지에만 남습니다.",
           courseCompleted:"읽은 핵심 주제",markComplete:"읽음 표시",markIncomplete:"표시 취소",
-          courseOneTitle:"움직임과 전문가 돌봄",courseOneCopy:"일반 활동, 전문가 평가, 임상 재활 계획을 구분합니다.",courseTwoTitle:"카메라가 관찰하는 범위",courseTwoCopy:"시야, 가림, 조명, 모델 신뢰도가 관절점에 영향을 줍니다. 불확실할 때 추측하지 않습니다.",
-          courseThreeTitle:"2D 기하값의 의미",courseThreeCopy:"화면 각도는 픽셀 기하 관찰값이며 관절 가동 범위나 임상 점수가 아닙니다.",courseFourTitle:"직접 제어하는 연습",courseFourCopy:"일반 템플릿을 선택하고 시작과 종료를 직접 제어하세요.",
-          courseFiveTitle:"기록과 데이터 경계",courseFiveCopy:"미디어 프레임과 동작 데이터는 업로드되지 않으며 기록은 새로 고침 시 지워집니다.",jumpPractice:"연습으로 이동 →",jumpPrivacy:"개인정보 보기 →",
+          courseOneTitle:"움직임과 전문가 돌봄",courseOneCopy:"일반 활동, 전문가 평가, 개인 맞춤 계획의 차이를 알아봅니다. 임상 조언은 자격을 갖춘 전문가에게 문의하세요.",courseTwoTitle:"카메라 자세 관찰",courseTwoCopy:"카메라는 보이는 관절점 위치를 추정하며 조명, 가림, 시야각과 움직임이 관찰값에 영향을 줍니다.",
+          courseThreeTitle:"2D 지표 이해하기",courseThreeCopy:"어깨·몸통 각도와 팔 들기 횟수는 화면의 변화만 나타내며 관절 가동 범위, 동작의 질, 임상 점수가 아닙니다.",courseFourTitle:"자신의 속도로 연습",courseFourCopy:"가벼운 템플릿을 선택해 편안한 범위에서 움직이고 직접 종료하세요. 통증, 어지럼증, 불편함이 있으면 중단하세요.",
+          courseFiveTitle:"개인정보, 기록과 근거",courseFiveCopy:"영상 프레임은 업로드되지 않으며 요약은 현재 페이지 메모리에만 저장되고 새로 고침 시 지워집니다. 임상 사용에는 별도 검증이 필요합니다.",jumpPractice:"연습으로 이동 →",jumpPrivacy:"개인정보 보기 →",
           loopTitle:"개인 학습 흐름",loopOne:"이해",loopTwo:"관찰",loopThree:"연습",loopFour:"돌아보기",
           observeKicker:"기기 내 AI 관찰 / 선택 사항",observeTitle:"카메라 AI 자세 관찰",observeIntro:"직접 누른 뒤에만 카메라 권한을 요청합니다. 자세 모델은 이 브라우저에서 처리하며 값은 2D 화면 관찰이지 의료 소견이 아닙니다.",
-          cameraPanelTitle:"미리보기와 관찰값",localBadge:"기기 내 AI 처리 · 영상 업로드 없음",cameraPanelCopy:"어깨나 엉덩이가 보이지 않으면 각도는 판정 불가로 표시됩니다. 미리보기는 이 기기에만 남습니다.",
+          cameraPanelTitle:"미리보기와 관찰값",localBadge:"기기 내 AI 처리 · 영상 업로드 없음",cameraPanelCopy:"기기를 흔들리지 않게 놓고 어깨와 엉덩이가 보이도록 하세요. 가림이나 어두운 조명 때문에 판정 불가로 표시될 수 있습니다. 미리보기와 계산은 기기 안에서만 처리됩니다.",
           videoIdle:"카메라가 꺼져 있어 프레임을 수집하지 않습니다.",metricShoulder:"화면 수평선 대비 어깨선",metricTorso:"화면 수직선 대비 몸통선",metricReach:"관찰된 손 뻗기",counterOnly:"동작 횟수만 표시",undetermined:"판정 불가",
           cameraOffStatus:"꺼짐 · 수집된 정보 없음",poseIdle:"관찰이 시작되지 않아 자세 값이 없습니다.",startCamera:"카메라 허용 및 시작",stopCamera:"카메라 중지",resetCount:"횟수 초기화",
           metricCaveat:"각도는 카메라 위치, 원근, 가림에 영향을 받으며 가동 범위, 동작 품질, 통증, 안전, 위험 또는 회복을 나타내지 않습니다.",
@@ -439,7 +440,7 @@
           equipmentKicker:"기기 개요 / 연결 안 됨",equipmentTitle:"휴대전화 카메라부터 전문 장비까지",equipmentIntro:"일반 기기 유형이며 이 사이트가 시계, 센서, 로봇, 돌봄 플랫폼에 연결된 것은 아닙니다.",
           deviceOneTitle:"휴대전화와 컴퓨터",deviceOneCopy:"브라우저에서 카메라 권한을 요청하고 기기 내에서 2D 자세 관절점을 관찰할 수 있습니다.",deviceTwoTitle:"웨어러블 센서",deviceTwoCopy:"IMU 또는 맥박 센서는 호환 하드웨어, 공개 프로토콜, 동의가 필요하며 현재 연결되지 않았습니다.",
           deviceThreeTitle:"보조 훈련 기기",deviceThreeCopy:"보조 장치나 재활 로봇은 전문가 감독과 안전한 연동이 필요하며 이 사이트는 장비를 제어하지 않습니다.",deviceFourTitle:"돌봄팀 플랫폼",deviceFourCopy:"원격 방문, 초대, 동기화에는 승인된 플랫폼이 필요하며 현재 구성되지 않았습니다.",
-          practiceKicker:"선택형 자율 연습",practiceTitle:"짧은 움직임 루틴 선택",practiceIntro:"일반 활동 템플릿이며 질환이나 개인 건강 기록에 맞추지 않습니다. 불편하면 중단하세요.",
+          practiceKicker:"선택형 자율 연습",practiceTitle:"짧은 움직임 루틴 선택",practiceIntro:"일반 동작 템플릿을 선택해 편안한 범위에서 움직이고 직접 타이머를 종료하세요. 통증, 어지럼증, 불편함이 있으면 중단하세요. 개인 맞춤 처방은 제공하지 않습니다.",
           practiceOneTitle:"앉아서 움직이기",practiceOneCopy:"편안한 범위에서 어깨, 발목, 무릎을 움직입니다.",practiceTwoTitle:"상체 풀기",practiceTwoCopy:"손목, 어깨뼈, 등 위쪽을 부드럽게 움직입니다.",
           practiceThreeTitle:"앉은 자세 하체 움직임",practiceThreeCopy:"무릎 들기, 무릎 펴기, 발목 움직임을 번갈아 합니다.",startPractice:"세션 타이머 시작",sessionNow:"연습 진행 중",sessionReminder:"편안한 속도로 움직이고 통증이나 어지럼증이 있으면 중단하세요.",finishPractice:"종료하고 기록",
           historyKicker:"현재 페이지 세션만",historyTitle:"연습 돌아보기",historyIntro:"요약은 페이지를 연 뒤 기기 내 연습만 포함하며 새로 고침 시 지워집니다.",
@@ -481,6 +482,8 @@
         language = next;
         document.documentElement.lang = next === "zh" ? "zh-CN" : next;
         document.title = t("brand");
+        $("app-title").content = t("brand");
+        document.querySelector(".identity").setAttribute("aria-label", t("brand"));
         document.querySelectorAll("[data-i18n]").forEach(node => {
           node.textContent = t(node.dataset.i18n);
         });

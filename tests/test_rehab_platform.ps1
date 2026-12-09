@@ -7,6 +7,13 @@ $html = Get-Content -LiteralPath $htmlPath -Raw -Encoding UTF8
 $manifest = Get-Content -LiteralPath (Join-Path $siteRoot "manifest.webmanifest") -Raw -Encoding UTF8 | ConvertFrom-Json
 $script:assertions = 0
 
+function From-CodePoints([int[]]$points) {
+    return -join ($points | ForEach-Object { [char]$_ })
+}
+
+$approvedZhBrand = "AI" + (From-CodePoints @(0x5EB7, 0x590D))
+$approvedKoBrand = "AI " + (From-CodePoints @(0xC7AC, 0xD65C))
+
 function Assert-True([bool]$condition, [string]$message) {
     $script:assertions++
     if (-not $condition) {
@@ -15,7 +22,8 @@ function Assert-True([bool]$condition, [string]$message) {
 }
 
 Assert-True ($manifest.scope -eq "./" -and $manifest.start_url -eq "./index.html") "PWA start URL and scope stay inside the standalone route"
-Assert-True ($manifest.name.Length -gt 0 -and $manifest.icons.Count -ge 2) "PWA metadata and install icons are present"
+Assert-True ($manifest.name -eq $approvedZhBrand -and $manifest.short_name -eq $approvedZhBrand -and $manifest.icons.Count -ge 2) "PWA install names and icons use the updated brand"
+Assert-True ($html -match ('<title>' + [regex]::Escape($approvedZhBrand) + '</title>') -and $html -match ('name="apple-mobile-web-app-title"[^>]*content="' + [regex]::Escape($approvedZhBrand) + '"')) "Browser and Apple install titles use the updated Chinese brand"
 Assert-True ($html -match 'name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"') "Mobile viewport and safe-area support are declared"
 Assert-True ($html -match 'data-lang="zh"' -and $html -match 'data-lang="en"' -and $html -match 'data-lang="ko"') "Chinese, English, and Korean language controls are present"
 $localeBlocks = @{
@@ -30,7 +38,11 @@ foreach ($locale in $localeBlocks.Keys) {
         Assert-True ($localeBlocks[$locale] -match "(?:^|[\s,{])$key\s*:") "Translation '$($match.Groups[1].Value)' exists for $locale"
     }
 }
-foreach ($key in @("courseIntro", "courseCompleted", "courseFourCopy", "observeKicker", "observeTitle", "observeIntro", "localBadge")) {
+foreach ($brand in @(@{ Locale = "zh"; Name = $approvedZhBrand }, @{ Locale = "en"; Name = "AI Rehabilitation" }, @{ Locale = "ko"; Name = $approvedKoBrand })) {
+    Assert-True ($localeBlocks[$brand.Locale] -match ('brand\s*:\s*"' + [regex]::Escape($brand.Name) + '"')) "The $($brand.Locale) brand uses its updated localized name"
+}
+Assert-True ($html -match 'data-i18n-aria-label="brand"' -and $html -match 'setAttribute\("aria-label", t\("brand"\)\)') "The brand link accessible name follows the selected language"
+foreach ($key in @("courseIntro", "courseCompleted", "courseOneCopy", "courseTwoCopy", "courseThreeCopy", "courseFourCopy", "courseFiveCopy", "observeKicker", "observeTitle", "observeIntro", "cameraPanelCopy", "practiceIntro", "localBadge")) {
     $translation = [regex]::Match($localeBlocks.zh, "(?s)\b$key\s*:\s*`"([^`"]*)`"").Groups[1].Value
     $defaultText = [regex]::Match($html, "data-i18n=`"$key`"[^>]*>([^<]*)<").Groups[1].Value
     Assert-True ($translation.Length -gt 0 -and $translation -eq $defaultText) "Default Chinese markup matches the '$key' translation"
@@ -52,7 +64,7 @@ Assert-True ($html -match 'historyIntro' -and $html -match 'const records = \[\]
 Assert-True ($html -match 'prefers-reduced-motion' -and $html -match 'max-width: 680px' -and $html -match 'max-width: 360px') "Reduced motion and narrow mobile layouts are included"
 
 $sw = Get-Content -LiteralPath (Join-Path $siteRoot "sw.js") -Raw -Encoding UTF8
-Assert-True ($sw -match 'remote-rehab-platform-' -and $sw -match 'url\.origin !== self\.location\.origin') "Service worker cache is route-scoped and same-origin only"
+Assert-True ($sw -match 'remote-rehab-platform-v3' -and $sw -match 'url\.origin !== self\.location\.origin') "Service worker cache is versioned for the updated app shell and remains same-origin only"
 Assert-True ($sw -notmatch 'https://|http://') "Service worker does not cache or proxy external resources"
 
 foreach ($icon in @("icon-192.png", "icon-512.png", "apple-touch-icon.png")) {
