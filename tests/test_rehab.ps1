@@ -20,6 +20,13 @@ function Get-PngDimensions([string]$path) {
   return @{ Width = $width; Height = $height }
 }
 
+function From-CodePoints([int[]]$points) {
+  return -join ($points | ForEach-Object { [char]$_ })
+}
+
+$approvedZhName = From-CodePoints @(0x8FDC, 0x7A0B, 0x5EB7, 0x590D)
+$approvedKoName = From-CodePoints @(0xC6D0, 0xACA9, 32, 0xC7AC, 0xD65C)
+
 Assert-True ($html.Contains("No AI diagnosis or personalized treatment plan is generated.")) "AI must not be presented as providing diagnosis or personalized treatment."
 Assert-True ($html.Contains("local emergency services") -and $html.Contains("medical professional")) "Urgent symptoms must direct users to emergency or professional care."
 Assert-True ($html.Contains("function startPlan(") -and $html.Contains("function finishStep(")) "Training templates must start and advance interactively."
@@ -40,6 +47,11 @@ Assert-True ($html.Contains('rel="manifest" href="./manifest.webmanifest"') -and
 Assert-True ($html.Contains('rel="apple-touch-icon"') -and $html.Contains('apple-mobile-web-app-capable')) "Apple mobile install metadata and touch icon are required."
 Assert-True ($html.Contains('id="install-button"') -and $html.Contains('beforeinstallprompt') -and $html.Contains("installInstructionsAndroid") -and $html.Contains("installInstructionsIos")) "Install prompts and manual iOS/Android instructions must be available."
 Assert-True ($manifest.scope -eq "./" -and $manifest.start_url -eq "./index.html" -and $manifest.display -eq "standalone") "Manifest scope and launch URL must work under a GitHub Pages project path."
+Assert-True ($manifest.name -eq $approvedZhName -and $manifest.short_name -eq $approvedZhName) "The installed app must use the approved Chinese site name."
+Assert-True ($html.Contains($approvedZhName) -and $html.Contains('brand: "Remote Rehabilitation"') -and $html.Contains($approvedKoName)) "The site brand must use the approved Chinese, English, and Korean names."
+$oldZhBrand = From-CodePoints @(0x5B89, 0x5DE1)
+$oldKoBrand = From-CodePoints @(0xC548, 0xC27C)
+Assert-True (-not $html.Contains($oldZhBrand) -and -not $html.Contains("Anxun") -and -not $html.Contains($oldKoBrand)) "The previous brand name must be removed from the rehabilitation site."
 foreach ($icon in $manifest.icons) {
   $iconPath = Join-Path $siteRoot $icon.src
   Assert-True (Test-Path -LiteralPath $iconPath) "Manifest icon '$($icon.src)' must exist."

@@ -1,14 +1,14 @@
-# AI Rehab standalone site
+# Remote Rehabilitation
 
-The site is self-contained under `rehab-site/` and uses relative asset, manifest, and service-worker URLs. It is prepared to be served from a repository subpath such as `/anxun-industrial-safety/rehab-site/`.
+The site name is **远程康复 / Remote Rehabilitation / 원격 재활**. It is self-contained under `rehab-site/` and uses relative asset, manifest, and service-worker URLs.
 
 ## GitHub Pages deployment
 
-This repository's Pages configuration must publish the repository root from the intended production branch for the nested directory to be available. Once the owner enables/configures Pages and explicitly approves publishing the branch containing these files, the expected project-site path is:
+GitHub Pages publishes the repository root from `main`. The public project-site path is:
 
 `https://runzewang62-lgtm.github.io/anxun-industrial-safety/rehab-site/`
 
-Confirm the actual Pages URL and HTTPS status in the repository's **Settings → Pages** before sharing it; a custom domain or organization policy may change the URL. No deployment has been triggered by this change.
+The site is available at the URL above; verify the current response and HTTPS status before redistributing it.
 
 After deployment, test the URL on Xiaomi/MIUI and Huawei/EMUI or HarmonyOS browsers. Use the browser menu's **Install app** / **Add to Home screen** action. On iOS, open the URL in Safari and use **Share → Add to Home Screen**. Browser labels and install support vary by OS version.
 

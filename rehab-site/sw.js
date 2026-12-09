@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "anxun-rehab-shell-v1";
+const CACHE_NAME = "remote-rehab-shell-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -23,7 +23,7 @@ self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(keys
-        .filter(key => key.startsWith("anxun-rehab-shell-") && key !== CACHE_NAME)
+        .filter(key => (key.startsWith("anxun-rehab-shell-") || key.startsWith("remote-rehab-shell-")) && key !== CACHE_NAME)
         .map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );

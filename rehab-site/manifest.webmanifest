@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "安巡 AI 康复",
-  "short_name": "AI 康复",
+  "name": "远程康复",
+  "short_name": "远程康复",
   "description": "通用轻柔活动模板与本机姿态提示原型。非医疗服务。",
   "lang": "zh-CN",
   "start_url": "./index.html",
