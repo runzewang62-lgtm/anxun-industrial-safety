@@ -30,6 +30,11 @@ foreach ($locale in $localeBlocks.Keys) {
         Assert-True ($localeBlocks[$locale] -match "(?:^|[\s,{])$key\s*:") "Translation '$($match.Groups[1].Value)' exists for $locale"
     }
 }
+foreach ($key in @("courseIntro", "courseCompleted", "courseFourCopy", "observeKicker", "observeTitle", "observeIntro", "localBadge")) {
+    $translation = [regex]::Match($localeBlocks.zh, "(?s)\b$key\s*:\s*`"([^`"]*)`"").Groups[1].Value
+    $defaultText = [regex]::Match($html, "data-i18n=`"$key`"[^>]*>([^<]*)<").Groups[1].Value
+    Assert-True ($translation.Length -gt 0 -and $translation -eq $defaultText) "Default Chinese markup matches the '$key' translation"
+}
 Assert-True ([regex]::Matches($html, 'class="course-card"').Count -eq 5) "Five course topics are present"
 Assert-True ([regex]::Matches($html, 'class="device-card"').Count -eq 4) "Four device categories are present without claiming integrations"
 Assert-True ([regex]::Matches($html, 'class="practice-card"').Count -eq 3) "Three locally timed practice templates are present"

@@ -249,13 +249,13 @@
       <div class="safety"><span class="safety-mark">!</span><p><strong data-i18n="safetyTitle">安全提醒：</strong> <span data-i18n="safetyCopy">内容为一般性教育和轻柔活动示例，不是医疗建议或康复处方。如感到疼痛、头晕或不适，请停止；紧急症状请立即联系当地急救服务或医疗专业人员。</span></p></div>
 
       <section id="learn" aria-labelledby="course-title">
-        <div class="section-heading"><div><span class="section-kicker" data-i18n="courseKicker">学习路线 / 01—05</span><h2 id="course-title" data-i18n="courseTitle">五个主题，建立安全的观察习惯</h2></div><p data-i18n="courseIntro">一般性知识模块，可按顺序学习或跳转；完成状态只保留在当前页面。</p></div>
-        <div class="course-overview"><span data-i18n="courseCompleted">已完成主题</span><strong id="course-count">0 / 3</strong><div class="course-track" role="progressbar" aria-label="课程进度" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="course-progress"><span id="course-progress-fill"></span></div></div>
+        <div class="section-heading"><div><span class="section-kicker" data-i18n="courseKicker">学习路线 / 01—05</span><h2 id="course-title" data-i18n="courseTitle">五个主题，建立安全的观察习惯</h2></div><p data-i18n="courseIntro">一般性知识模块；前三个核心主题可标记已读，其他主题提供练习与隐私导航。状态只保留在当前页面。</p></div>
+        <div class="course-overview"><span data-i18n="courseCompleted">已读核心主题</span><strong id="course-count">0 / 3</strong><div class="course-track" role="progressbar" aria-label="课程进度" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="course-progress"><span id="course-progress-fill"></span></div></div>
         <div class="course-grid" id="course-grid">
           <article class="course-card"><span class="course-card-number">01 / BASICS</span><h3 data-i18n="courseOneTitle">康复活动与专业照护</h3><p data-i18n="courseOneCopy">区分通用活动、专业评估与临床康复方案。</p><button type="button" data-course="0" aria-pressed="false" data-i18n="markComplete">标记已读</button></article>
           <article class="course-card"><span class="course-card-number">02 / CAMERA</span><h3 data-i18n="courseTwoTitle">摄像头能观察什么</h3><p data-i18n="courseTwoCopy">视角、遮挡、光线与模型置信度会影响关键点；不确定就不下结论。</p><button type="button" data-course="1" aria-pressed="false" data-i18n="markComplete">标记已读</button></article>
           <article class="course-card"><span class="course-card-number">03 / METRICS</span><h3 data-i18n="courseThreeTitle">二维几何量的含义</h3><p data-i18n="courseThreeCopy">画面角度是像素几何观察，不是关节活动范围或临床评分。</p><button type="button" data-course="2" aria-pressed="false" data-i18n="markComplete">标记已读</button></article>
-          <article class="course-card"><span class="course-card-number">04 / PRACTICE</span><h3 data-i18n="courseFourTitle">由自己控制练习</h3><p data-i18n="courseFourCopy">选一个一般模板，控制开始、暂停和结束；舒适度优先。</p><a href="#practice" data-i18n="jumpPractice">前往训练 →</a></article>
+          <article class="course-card"><span class="course-card-number">04 / PRACTICE</span><h3 data-i18n="courseFourTitle">由自己控制练习</h3><p data-i18n="courseFourCopy">选一个一般模板，自主开始和结束；舒适度优先。</p><a href="#practice" data-i18n="jumpPractice">前往训练 →</a></article>
           <article class="course-card"><span class="course-card-number">05 / PRIVACY</span><h3 data-i18n="courseFiveTitle">记录与数据边界</h3><p data-i18n="courseFiveCopy">本站不上传媒体帧或动作数据；记录刷新即清除。</p><a href="#boundaries" data-i18n="jumpPrivacy">查看隐私说明 →</a></article>
         </div>
       </section>
@@ -269,10 +269,10 @@
       </div>
 
       <section id="observe" aria-labelledby="observe-title">
-        <div class="section-heading"><div><span class="section-kicker" data-i18n="observeKicker">本机观察 / 可选</span><h2 id="observe-title" data-i18n="observeTitle">摄像头姿态观察</h2></div><p data-i18n="observeIntro">只有点击开始才请求摄像头。所有姿态推理在浏览器本机运行；读数只描述二维画面，不作医学判断。</p></div>
+        <div class="section-heading"><div><span class="section-kicker" data-i18n="observeKicker">本机 AI 观察 / 可选</span><h2 id="observe-title" data-i18n="observeTitle">摄像头 AI 姿态观察</h2></div><p data-i18n="observeIntro">只有点击开始才请求摄像头。姿态模型在浏览器本机运行；读数只描述二维画面，不作医学判断。</p></div>
         <div class="assessment-grid">
           <article class="panel">
-            <div class="panel-title-row"><h3 data-i18n="cameraPanelTitle">画面与观察值</h3><span class="local-chip" data-i18n="localBadge">本机处理 · 不上传视频</span></div>
+            <div class="panel-title-row"><h3 data-i18n="cameraPanelTitle">画面与观察值</h3><span class="local-chip" data-i18n="localBadge">本机 AI 处理 · 不上传视频</span></div>
             <p class="panel-intro" data-i18n="cameraPanelCopy">若肩部或髋部未入镜，角度显示“未判定”。摄像头预览留在此设备。</p>
             <div class="video-frame">
               <video id="camera-video" muted playsinline hidden></video>
